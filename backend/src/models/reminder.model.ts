@@ -6,6 +6,7 @@ export interface IReminder extends Document {
     description?: string;
     remindAt: Date;
     isDone: boolean;
+     priority: string;
     createdAt: Date;
     updatedAt: Date;
 }

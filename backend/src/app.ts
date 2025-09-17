@@ -9,7 +9,13 @@ import "express-async-errors"; // enables throwing async errors directly
 export function createApp() {
     const app = express();
 
-    app.use(cors());
+    // Enhanced CORS config to handle frontend requests
+    app.use(cors({
+        origin: 'http://localhost:3000', // React dev server
+        methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
+        allowedHeaders: ['Content-Type', 'Authorization']
+    }));
+
     app.use(express.json());
     app.use(morgan("dev"));
 

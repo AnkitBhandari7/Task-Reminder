@@ -1,21 +1,17 @@
-import { Router } from "express";
-import {
-    createReminder,
-    listReminders,
-    getReminder,
-    updateReminder,
-    deleteReminder
-} from "../controllers/reminder.controller";
+import express from "express";
 import { authMiddleware } from "../middlewares/auth.middleware";
+import * as reminderController from "../controllers/reminder.controller";
 
-const router = Router();
+const router = express.Router();
 
-router.use(authMiddleware); // all below require auth
+// Apply auth middleware to all reminder routes
+router.use(authMiddleware);
 
-router.post("/", createReminder);
-router.get("/", listReminders);
-router.get("/:id", getReminder);
-router.put("/:id", updateReminder);
-router.delete("/:id", deleteReminder);
+router.post("/", reminderController.createReminder);
+router.get("/", reminderController.listReminders);
+router.get("/:id", reminderController.getReminder);
+router.put("/:id", reminderController.updateReminder);
+router.patch("/:id/complete", reminderController.toggleComplete); // Add this route for toggling completion
+router.delete("/:id", reminderController.deleteReminder);
 
 export default router;
